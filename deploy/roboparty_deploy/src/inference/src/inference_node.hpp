@@ -185,6 +185,10 @@ class InferenceNode : public rclcpp::Node {
             "start_inference", std::bind(&InferenceNode::start_inference_srv, this, std::placeholders::_1, std::placeholders::_2));
         stop_inference_service_ = this->create_service<std_srvs::srv::Trigger>(
             "stop_inference", std::bind(&InferenceNode::stop_inference_srv, this, std::placeholders::_1, std::placeholders::_2));
+        enable_cmd_vel_service_ = this->create_service<std_srvs::srv::Trigger>(
+            "enable_cmd_vel", std::bind(&InferenceNode::enable_cmd_vel_srv, this, std::placeholders::_1, std::placeholders::_2));
+        enable_joy_control_service_ = this->create_service<std_srvs::srv::Trigger>(
+            "enable_joy_control", std::bind(&InferenceNode::enable_joy_control_srv, this, std::placeholders::_1, std::placeholders::_2));
     }
     ~InferenceNode() {
         is_running_.store(false);
@@ -242,7 +246,7 @@ class InferenceNode : public rclcpp::Node {
     int last_button0_ = 0, last_button1_ = 0, last_button2_ = 0, last_button3_ = 0, last_button4_ = 0, last_button5_ = 0;
     std::vector<PolicyRuntime> policies_;
     std::vector<int> motion_policy_indices_;
-    rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr reset_joints_service_, set_zeros_service_, clear_errors_service_, refresh_joints_service_, read_joints_service_, read_imu_service_, init_motors_service_, deinit_motors_service_, start_inference_service_, stop_inference_service_;
+    rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr reset_joints_service_, set_zeros_service_, clear_errors_service_, refresh_joints_service_, read_joints_service_, read_imu_service_, init_motors_service_, deinit_motors_service_, start_inference_service_, stop_inference_service_, enable_cmd_vel_service_, enable_joy_control_service_;
 
     std::mutex act_mutex_, perception_mutex_, interrupt_mutex_, cmd_mutex_, mode_mutex_, control_mutex_, lb_switch_mutex_;
     std::vector<float> act_, last_act_, cmd_vel_, interrupt_action_, perception_obs_buffer_;
@@ -323,6 +327,10 @@ class InferenceNode : public rclcpp::Node {
                              std::shared_ptr<std_srvs::srv::Trigger::Response> response);
     void stop_inference_srv(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
                             std::shared_ptr<std_srvs::srv::Trigger::Response> response);
+    void enable_cmd_vel_srv(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
+                            std::shared_ptr<std_srvs::srv::Trigger::Response> response);
+    void enable_joy_control_srv(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
+                                std::shared_ptr<std_srvs::srv::Trigger::Response> response);
     void publish_joint_states();
     void publish_action();
     void publish_imu();

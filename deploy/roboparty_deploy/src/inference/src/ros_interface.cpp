@@ -631,11 +631,34 @@ void InferenceNode::stop_inference_srv(const std::shared_ptr<std_srvs::srv::Trig
     response->message = "Inference stopped";
 }
 
+void InferenceNode::enable_cmd_vel_srv(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
+                                       std::shared_ptr<std_srvs::srv::Trigger::Response> response) {
+    (void)request;
+    is_joy_control_.store(false);
+    RCLCPP_INFO(this->get_logger(), "Controlled by /cmd_vel");
+    response->success = true;
+    response->message = "Switched to /cmd_vel control";
+}
+
+void InferenceNode::enable_joy_control_srv(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
+                                           std::shared_ptr<std_srvs::srv::Trigger::Response> response) {
+    (void)request;
+    is_joy_control_.store(true);
+    {
+        std::unique_lock<std::mutex> lock(cmd_mutex_);
+        std::fill(cmd_vel_.begin(), cmd_vel_.end(), 0.0f);
+    }
+    RCLCPP_INFO(this->get_logger(), "Controlled by joy");
+    response->success = true;
+    response->message = "Switched to joy control";
+}
+
 void InferenceNode::publish_joint_states() {
     joint_pos_buffer_ = robot_->get_joint_q();
     joint_vel_buffer_ = robot_->get_joint_vel();
     joint_torques_buffer_ = robot_->get_joint_tau();
     joint_state_msg_.header.stamp = this->now();
+    joint_state_msg_.header.frame_id = "base_link";
     joint_state_msg_.effort.resize(joint_num_);
     for (int i = 0; i < joint_num_; i++) {
         joint_state_msg_.position[i] = joint_pos_buffer_[i];
@@ -659,8 +682,10 @@ void InferenceNode::publish_action() {
 void InferenceNode::publish_imu() {
     const auto quat = robot_->get_quat();
     const auto ang_vel = robot_->get_ang_vel();
+    const auto lin_acc = robot_->get_lin_acc();
     auto msg = sensor_msgs::msg::Imu();
     msg.header.stamp = this->now();
+    msg.header.frame_id = "base_link";
     msg.orientation.w = quat[0];
     msg.orientation.x = quat[1];
     msg.orientation.y = quat[2];
@@ -668,5 +693,8 @@ void InferenceNode::publish_imu() {
     msg.angular_velocity.x = ang_vel[0];
     msg.angular_velocity.y = ang_vel[1];
     msg.angular_velocity.z = ang_vel[2];
+    msg.linear_acceleration.x = lin_acc[0];
+    msg.linear_acceleration.y = lin_acc[1];
+    msg.linear_acceleration.z = lin_acc[2];
     imu_publisher_->publish(msg);
 }

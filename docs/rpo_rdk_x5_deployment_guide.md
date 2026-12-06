@@ -61,3 +61,40 @@ ros2 service call /deinit_motors std_srvs/srv/Trigger
 screen -S inference_session -X quit
 screen -S joy_session -X quit
 ```
+
+---
+
+## 四、方案一：零新增硬件腿式惯导与 SE(2) 自主导航部署 (`roboparty_legged_nav`)
+
+### 4.1 架构说明
+- **C++ 推理节点补全**（[robot_interface.cpp](../deploy/roboparty_deploy/src/inference/src/robot_interface.cpp) / [ros_interface.cpp](../deploy/roboparty_deploy/src/inference/src/ros_interface.cpp)）：
+  - `publish_imu()` 补充输出经 `extrinsic_R_mat_` 外参旋转至 `base_link` 系的 `linear_acceleration`（50 Hz 同步发布 `/imu` 与 `/joint_states`）。
+  - 新增 `std_srvs/srv/Trigger` 服务 `/enable_cmd_vel` 与 `/enable_joy_control`，支持无手柄切换 `/cmd_vel` 自主导航与一键切回手柄接管。
+- **ROS 2 Humble 导航功能包**（[roboparty_legged_nav](../deploy/roboparty_deploy/src/legged_nav)）：
+  - `legged_odom_node`：严格匹配 `rpo.urdf` 斜交髋轴的 6-DoF 腿式正运动学与 15 状态接触辅助误差状态 EKF（`/imu` + `/joint_states` -> `/odom` + `odom -> base_link` TF）。
+  - `se2_planner_node`：接收 `/goal_pose`（兼容 RViz2 `2D Goal Pose`）与 `/waypoints`，按 RPO `policy.onnx` 稳态速度/加减速限制输出 `/cmd_vel`（`BEST_EFFORT` QoS 对齐 `inference_node`），内置 `/odom` 超时安全看门狗与虚拟圆障碍绕行。
+
+### 4.2 RDK X5 编译与真机启动流程
+
+> **重要**：因 C++ 推理节点补充了 `/imu` 线加速度发布，**首次使用导航前必须在 RDK X5 重新运行一次 `./tools/start_robot.sh` 触发 `colcon build --symlink-install`**。
+
+```bash
+cd ~/rpo-deploy-test/deploy/roboparty_deploy
+
+# 1. 启动底盘推理节点（选择 default 稳态行走策略或 supermimic Slot 0 站立策略）
+./tools/start_robot.sh --robot rpo --policy default
+
+# 2. 按手柄 X（使能电机）-> A（复位站姿）-> B（启动推理）确认平稳站立
+
+# 3. 启动腿式惯导 EKF + SE(2) 规划器（自动调用 /enable_cmd_vel）
+./tools/start_nav.sh
+
+# 4. 下发航点或 L 形路线测试（也可通过 RViz2 2D Goal Pose 发布 /goal_pose）
+source install/setup.bash
+ros2 run roboparty_legged_nav send_waypoints --preset l_route
+# 或指定单点 (x=1.5m, y=0.0m, yaw=0 deg)：
+ros2 run roboparty_legged_nav send_waypoints --goal 1.5 0.0 0
+
+# 5. 紧急退出或结束测试（停止导航并将推理切回手柄控制）
+./tools/start_nav.sh --stop
+```

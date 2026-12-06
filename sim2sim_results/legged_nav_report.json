@@ -1,0 +1,38 @@
+{
+  "onnx_model": "policy.onnx",
+  "duration_s": 19.04,
+  "fell": false,
+  "goal_reached": true,
+  "goal_reached_time_s": 18.04,
+  "gt_path_length_m": 4.4184,
+  "ekf_final_pos_err_vs_gt_m": 0.0636,
+  "ekf_rmse_2d_m": 0.0427,
+  "ekf_max_err_2d_m": 0.0649,
+  "ekf_drift_ratio_pct": 1.44,
+  "pure_imu_final_drift_m": 7.542,
+  "ekf_final_goal_err_m": 0.0156,
+  "gt_final_goal_err_m": 0.0707,
+  "gt_final_yaw_err_deg": 1.77,
+  "min_obstacle_clearance_m": 0.4092,
+  "true_acc_bias": [
+    0.04,
+    -0.03,
+    -0.05
+  ],
+  "estimated_acc_bias_final": [
+    0.0379,
+    -0.029,
+    -0.064
+  ],
+  "mean_ort_cpu_latency_us": 44.54,
+  "left_ankle_closed_chain": {
+    "min_discriminant": -550267.9194972664,
+    "negative_discriminant_frames": 19,
+    "max_motor_theta_rad": 1.5707963267948966
+  },
+  "right_ankle_closed_chain": {
+    "min_discriminant": 86585.55144146085,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 1.37165516825757
+  }
+}

@@ -1,0 +1,67 @@
+legged_odom_node:
+  ros__parameters:
+    imu_topic: "/imu"
+    joint_states_topic: "/joint_states"
+    odom_topic: "/odom"
+    contact_probs_topic: "/legged_nav/contact_probs"
+    reset_service: "/reset_odom"
+    odom_frame: "odom"
+    base_frame: "base_link"
+    publish_tf: true
+    odom_qos_reliable: true
+    odom_qos_depth: 10
+    assume_flat_floor: true
+    timer_rate_hz: 50.0
+    imu_timeout_sec: 0.03
+    fill_zero_accel_gravity: true
+
+se2_planner_node:
+  ros__parameters:
+    odom_topic: "/odom"
+    goal_topic: "/goal_pose"
+    waypoints_topic: "/waypoints"
+    cmd_vel_topic: "/cmd_vel"
+    local_plan_topic: "/local_plan"
+    nav_state_topic: "/nav_state"
+    cancel_service: "/cancel_nav"
+    odom_frame: "odom"
+    control_rate_hz: 50.0
+    preview_horizon_s: 2.5
+    preview_step_dt: 0.1
+
+    # Virtual circular obstacles encoded as flat triples [x1, y1, r1, ...]
+    obstacle_margin: 0.25
+    obstacles_flat: []
+
+    # Velocity bounds matching RPO policy.onnx safe limits
+    vx_min: -0.30
+    vx_max: 0.45
+    vy_min: -0.20
+    vy_max: 0.20
+    wz_min: -0.60
+    wz_max: 0.60
+
+    # Slew-rate limits
+    max_acc_x: 0.55
+    max_acc_y: 0.40
+    max_acc_yaw: 1.10
+
+    # Gains and tolerances
+    cruise_speed: 0.35
+    k_cruise_xy: 0.90
+    k_dock_xy: 1.20
+    k_yaw: 1.40
+    min_heading_scale: 0.15
+    pass_radius: 0.18
+    dock_radius: 0.24
+    dock_exit_radius: 0.32
+    pos_tol: 0.08
+    yaw_tol: 0.07
+    goal_reenter_pos_tol: 0.14
+    goal_reenter_yaw_tol: 0.15
+    turn_start_rad: 0.65
+    turn_stop_rad: 0.22
+    obs_influence_m: 0.55
+    obs_repulse_gain: 0.65
+    obs_swirl_gain: 0.95
+    max_odom_age_s: 0.25

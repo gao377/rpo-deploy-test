@@ -22,6 +22,22 @@
 | ![wave_rdk](sim2sim_results/wave_rdk_rdk_from_stand.png) | ![walk_turn_rdk](sim2sim_results/walk_turn_rdk_rdk_from_stand.png) | ![yundong1_rdk](sim2sim_results/yundong1_rdk_rdk_from_stand.png) |
 | [MP4 回放](sim2sim_results/wave_rdk_rdk_from_stand.mp4) · [报告](sim2sim_results/wave_rdk_sim2sim_report.json) | [MP4 回放](sim2sim_results/walk_turn_rdk_rdk_from_stand.mp4) · [报告](sim2sim_results/walk_turn_rdk_sim2sim_report.json) | [MP4 回放](sim2sim_results/yundong1_rdk_rdk_from_stand.mp4) · [报告](sim2sim_results/yundong1_rdk_sim2sim_report.json) |
 
+### 方案一：零新增硬件腿式惯导（15 维 EKF）+ SE(2) 局部规划导航（250Hz 闭环 Sim2Sim）
+
+基于本体 **HiPNUC HI14 IMU + 23 路达妙电机编码器**，在 `roboparty_deploy` 内新增 C++ `/imu` 线加速度与 `/enable_cmd_vel` 桥接，并配套纯 Python + NumPy ROS 2 Humble 包 [roboparty_legged_nav](deploy/roboparty_deploy/src/legged_nav)。规划器**严格全盲**（仅接收 EKF 估计位姿，注入 HiPNUC 零偏 `[0.04, -0.03, -0.05] m/s²` 与白噪声）驱动真实 `policy.onnx` 完成 L 形双航点 `(1.8, 0.0, 0°) -> (1.8, 1.3, 90°)` 并绕过正前方障碍物 `(0.95, 0.0, r=0.18m)`：
+
+| 指标 | 实测结果 | 对比基准 / 说明 |
+| :--- | :---: | :--- |
+| 总行程 / 耗时 | `4.4184 m` / `18.04 s` | 全程 0 摔倒，总记录 `19.04 s` |
+| **Legged-EKF 终点误差 / 漂移率** | **`0.0636 m` / `1.44%`** | **2D RMSE `0.0427 m`**，较纯 IMU 积分精度提升 **118×** |
+| 纯 IMU 二次积分终点漂移 | `7.542 m` | 同源 IMU 数据无腿式运动学约束的发散基线 |
+| 末端真值对接误差（位置 / 航向） | `0.0707 m` / `1.77°` | 规划器感知目标误差 `0.0156 m`，最小避障净距 `0.4092 m` |
+| 在线估计 IMU 加速度零偏 | `[+0.0379, -0.0290, -0.0640]` | 真值注入 `[+0.04, -0.03, -0.05] m/s²`，ORT 耗时 `44.54 us` |
+
+![Legged-Inertial EKF vs Pure-IMU Sim2Sim](sim2sim_results/legged_nav_sim2sim.png)
+
+> [720p 闭环导航回放视频 (MP4)](sim2sim_results/legged_nav_sim2sim.mp4) · [量化报告 (JSON)](sim2sim_results/legged_nav_report.json) · [导航验证脚本](training/supermimic/scripts/sim2sim_legged_nav_verify.py)
+
 ---
 
 ## 二、仓库目录结构
