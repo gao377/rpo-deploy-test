@@ -1,0 +1,78 @@
+{
+  "forward_3m": {
+    "preset": "forward_3m",
+    "trigger_method": "D-Pad Up (axes[7]=1.0)",
+    "duration_s": 12.04,
+    "fell": false,
+    "goal_reached": true,
+    "goal_reached_time_s": 11.04,
+    "expected_goal_gt": [
+      2.9817,
+      -0.0045,
+      -0.0011
+    ],
+    "actual_final_gt_xy": [
+      3.1003,
+      0.0018
+    ],
+    "actual_distance_gt_m": 3.1186,
+    "actual_bearing_deg": 0.12,
+    "gt_final_goal_err_m": 0.1188,
+    "ekf_final_goal_err_m": 0.028,
+    "arrival_yaw_err_deg": 1.58,
+    "gt_final_yaw_err_deg": 5.52,
+    "settle_p95_m": 0.1261,
+    "cross_track_rmse_m": 0.0298,
+    "ekf_rmse_2d_m": 0.1061,
+    "ekf_drift_ratio_pct": 4.56,
+    "mean_ort_cpu_latency_us": 43.92,
+    "left_ankle_closed_chain": {
+      "min_discriminant": -193356.5287220925,
+      "negative_discriminant_frames": 4,
+      "max_motor_theta_rad": 1.5707963267948966
+    },
+    "right_ankle_closed_chain": {
+      "min_discriminant": -4572584.175537586,
+      "negative_discriminant_frames": 8,
+      "max_motor_theta_rad": 1.5707963267948966
+    }
+  },
+  "left45_3m": {
+    "preset": "left45_3m",
+    "trigger_method": "D-Pad Left (axes[6]=1.0)",
+    "duration_s": 14.88,
+    "fell": false,
+    "goal_reached": true,
+    "goal_reached_time_s": 13.88,
+    "expected_goal_gt": [
+      2.1035,
+      2.119,
+      0.785
+    ],
+    "actual_final_gt_xy": [
+      2.1197,
+      2.2377
+    ],
+    "actual_distance_gt_m": 3.0962,
+    "actual_bearing_deg": 46.34,
+    "gt_final_goal_err_m": 0.1198,
+    "ekf_final_goal_err_m": 0.0712,
+    "arrival_yaw_err_deg": 2.03,
+    "gt_final_yaw_err_deg": 4.67,
+    "settle_p95_m": 0.1196,
+    "cross_track_rmse_m": 0.0206,
+    "ekf_rmse_2d_m": 0.0361,
+    "ekf_drift_ratio_pct": 1.82,
+    "mean_ort_cpu_latency_us": 43.92,
+    "left_ankle_closed_chain": {
+      "min_discriminant": 261152.9201086685,
+      "negative_discriminant_frames": 0,
+      "max_motor_theta_rad": 1.1850092900159355
+    },
+    "right_ankle_closed_chain": {
+      "min_discriminant": -644674.6405435503,
+      "negative_discriminant_frames": 12,
+      "max_motor_theta_rad": 1.5707963267948966
+    }
+  }
+}

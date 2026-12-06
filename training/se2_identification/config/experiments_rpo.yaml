@@ -1,0 +1,80 @@
+# RPO v2 SE(2) Kinematic Identification Experiment Suite (E1..E6)
+# Tailored to RPO velocity envelope: vx in [-0.35, 0.60], vy in [-0.30, 0.30], wz in [-0.70, 0.70].
+
+E1:
+  stand_seconds: 12.0
+  stand_repeats: 3
+  stand_window: [5.0, 11.0]
+  lp_steps: 25
+  run_seconds: 10.0
+  steady_window: [5.0, 9.5]
+  coarse_step: 0.02
+  coarse_max: 0.30
+  bisect_res: 0.001
+  thr_min: 0.020
+  thr_sigma_mult: 3.0
+  fwd_points: [0.20, 0.22, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+  bwd_points: [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]
+  fwd_lin_floor: 0.22
+  fwd_lin_margin: 0.03
+  bwd_lin_floor: 0.15
+  bwd_lin_margin: 0.02
+  rise_seconds: 7.0
+  rise_t_step: 2.5
+  rise_target: 0.35
+  rise_lp_steps: 5
+
+E2:
+  seconds: 10.0
+  base_floor: 0.25
+  base_margin: 0.07
+  target: 0.48
+  phases: 16
+  gait_hz_default: 1.67
+  t_step_base: 4.5
+
+E2b:
+  order: 7
+  repeats: 2
+  tb: 0.12
+  u0_floor: 0.38
+  u0_margin: 0.18
+  amp: 0.08
+  seed: 1
+  settle: 4.0
+  seg_s: 6.4
+  coh_min: 0.55
+  gait_notch_hz: 0.25
+
+E3:
+  seconds: 10.0
+  steady_window: [4.5, 9.0]
+  carrier_floor: 0.26
+  carrier_margin: 0.07
+  carriers: [0.26, 0.34, 0.44]
+  uys: [0.06, 0.12, 0.18, 0.24]
+  inplace_seconds: 10.0
+  inplace_uys: [0.05, 0.10, 0.14, 0.16, 0.18, 0.20, 0.25]
+
+E4:
+  seconds: 17.0
+  carriers: [0.28]
+  amps: [0.25, 0.45, 0.65]
+  inplace_seconds: 10.0
+  inplace_steady_window: [4.5, 9.5]
+  inplace_ws: [0.05, 0.10, 0.15, 0.18, 0.20, 0.22, 0.24, 0.26, 0.30, 0.40, 0.50, 0.60, 0.70]
+
+E5:
+  seconds: 10.0
+  steady_window: [4.5, 9.0]
+  stim_vy: 0.03
+  stim_yaw: 0.04
+
+E6:
+  stop_seconds: 9.0
+  stop_t0: 4.5
+  stops: [0.22, 0.26, 0.32, 0.40, 0.50]
+  pulse_seconds: 10.5
+  pulse_t0: 4.5
+  pulse_base_floor: 0.26
+  pulse_duties: [0.25, 0.50, 0.75, 1.00]

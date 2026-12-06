@@ -29,25 +29,38 @@ se2_planner_node:
     preview_horizon_s: 2.5
     preview_step_dt: 0.1
 
+    # Identified SE(2) kinematic model parameters
+    use_kinematic_model: true
+    kinematic_model_file: "rpo_se2_model.json"
+
+    # Gamepad preset triggers (/joy)
+    joy_topic: "/joy"
+    joy_presets_enabled: true
+    joy_auto_enable_cmd_vel: true
+    joy_dpad_lr_axis: 6
+    joy_dpad_ud_axis: 7
+    joy_forward_button: 7
+    joy_left45_button: 6
+
     # Virtual circular obstacles encoded as flat triples [x1, y1, r1, ...]
     obstacle_margin: 0.25
     obstacles_flat: []
 
     # Velocity bounds matching RPO policy.onnx safe limits
     vx_min: -0.30
-    vx_max: 0.45
+    vx_max: 0.55
     vy_min: -0.20
     vy_max: 0.20
     wz_min: -0.60
     wz_max: 0.60
 
     # Slew-rate limits
-    max_acc_x: 0.55
+    max_acc_x: 1.20
     max_acc_y: 0.40
     max_acc_yaw: 1.10
 
     # Gains and tolerances
-    cruise_speed: 0.35
+    cruise_speed: 0.38
     k_cruise_xy: 0.90
     k_dock_xy: 1.20
     k_yaw: 1.40

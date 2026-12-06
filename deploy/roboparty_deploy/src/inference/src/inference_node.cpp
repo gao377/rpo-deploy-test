@@ -446,6 +446,7 @@ int main(int argc, char **argv) {
         }
         RCLCPP_INFO(node->get_logger(), "Right Stick: Control forward, backward, left and right movement");
         RCLCPP_INFO(node->get_logger(), "LT/RT: Control turning (left / right rotation)");
+        RCLCPP_INFO(node->get_logger(), "Nav Presets (when legged_nav is running): D-Pad Up / Start = Forward 3m, D-Pad Left / Back = Front-Left 45 deg 3m, D-Pad Down = Cancel Nav");
         executor.spin();
     } catch (const std::exception &e) {
         RCLCPP_FATAL(rclcpp::get_logger("main"), "Exception caught: %s", e.what());

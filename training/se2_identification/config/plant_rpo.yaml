@@ -1,0 +1,124 @@
+# RPO v2 (Roboto Origin) MuJoCo + ONNX SE(2) Kinematic Identification Plant Config
+# All paths are relative to repository root (rpo-deploy-test) or this file.
+
+model:
+  urdf: description/rpo_description/urdf/rpo.urdf
+  policy: deploy/roboparty_deploy/src/inference/robots/rpo/models/policy.onnx
+  base_body: base_link
+  base_init_pos: [0.0, 0.0, 0.747]
+  base_init_quat: [1.0, 0.0, 0.0, 0.0]
+  timestep: 0.004       # 250 Hz physics
+  decimation: 5         # 50 Hz control (dt = 0.02 s)
+  settle_s: 1.5         # Warmup standing settle before t = 0.0
+  left_foot: left_ankle_roll_link
+  right_foot: right_ankle_roll_link
+  floor_friction: [0.85, 0.005, 0.0001]
+  robot_friction: [0.8, 0.005, 0.0001]
+
+policy:
+  obs_num: 78
+  num_actions: 23
+  frame_stack: 10
+  obs_stack_order: frame_major
+  action_scale: 0.25
+  clip_cmd: [-0.4, 0.6, -0.4, 0.4, -0.8, 0.8]  # [vx_min, vx_max, vy_min, vy_max, wz_min, wz_max]
+  usd2urdf: [0, 6, 12, 1, 7, 13, 18, 2, 8, 14, 19, 3, 9, 15, 20, 4, 10, 16, 21, 5, 11, 17, 22]
+
+actuators:
+  armature: 0.01
+  joint_default_angle:
+    - 0.0
+    - 0.0
+    - -0.1
+    - 0.3
+    - -0.2
+    - 0.0
+    - 0.0
+    - 0.0
+    - -0.1
+    - 0.3
+    - -0.2
+    - 0.0
+    - 0.0
+    - 0.18
+    - 0.06
+    - 0.0
+    - 0.78
+    - 0.0
+    - 0.18
+    - -0.06
+    - 0.0
+    - 0.78
+    - 0.0
+  kp:
+    - 100.0
+    - 100.0
+    - 100.0
+    - 150.0
+    - 40.0
+    - 40.0
+    - 100.0
+    - 100.0
+    - 100.0
+    - 150.0
+    - 40.0
+    - 40.0
+    - 150.0
+    - 40.0
+    - 40.0
+    - 40.0
+    - 30.0
+    - 20.0
+    - 40.0
+    - 40.0
+    - 40.0
+    - 30.0
+    - 20.0
+  kd:
+    - 3.3
+    - 3.3
+    - 3.3
+    - 5.0
+    - 2.0
+    - 2.0
+    - 3.3
+    - 3.3
+    - 3.3
+    - 5.0
+    - 2.0
+    - 2.0
+    - 5.0
+    - 2.0
+    - 2.0
+    - 2.0
+    - 1.5
+    - 1.0
+    - 2.0
+    - 2.0
+    - 2.0
+    - 1.5
+    - 1.0
+  effort:
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 27.0
+    - 27.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 27.0
+    - 27.0
+    - 120.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0
+    - 27.0

@@ -98,3 +98,20 @@ ros2 run roboparty_legged_nav send_waypoints --goal 1.5 0.0 0
 # 5. 紧急退出或结束测试（停止导航并将推理切回手柄控制）
 ./tools/start_nav.sh --stop
 ```
+
+### 4.3 运动学辨识结果配套与手柄一键 3m 指令
+
+- **模型配套文件**：[rpo_se2_model.json](../deploy/roboparty_deploy/src/legged_nav/config/rpo_se2_model.json) 已随包安装至 `share/roboparty_legged_nav/config/`，`se2_planner_node` 启动后默认通过 `use_kinematic_model: true` 加载该文件，自动补偿 RPO `policy.onnx` 的非对称门控（前向 `0.1768 m/s`、后退 `0.1200 m/s`、纯原地偏航 `0.2588 rad/s`）、ZOH 一阶响应与 `d_stop(v)` 滑停距离。
+- **手柄快捷触发（无需与现存 `A/B/X/Y/LB/RB/LT/RT` 键冲突）**：
+  - **向前 3.0 m**：按手柄 **十字键上 (`D-Pad Up`)** 或 **`Start`** 键；触发后 `se2_planner_node` 自动请求 `/enable_cmd_vel` 并将相对当前位姿向前 `3.0 m` 的点设为目标。
+  - **左前方 45° 直线距离 3.0 m**：按手柄 **十字键左 (`D-Pad Left`)** 或 **`Back / Select`** 键；自动原地对准 `+45°` 后沿直线行走 `3.0 m` 停稳。
+  - **随时取消 / 人工接管**：按 **十字键下 (`D-Pad Down`)**，或在导航过程中随时拨动**右摇杆** / 按 **`A/B/X/Y`** 立即取消自主规划并清零 `/cmd_vel`。
+- **等价命令行/服务触发方式**：
+  ```bash
+  source install/setup.bash
+  ros2 run roboparty_legged_nav send_waypoints --preset forward_3m
+  ros2 run roboparty_legged_nav send_waypoints --preset left45_3m
+  # 或直接调用 ROS 2 服务：
+  ros2 service call /nav_forward_3m std_srvs/srv/Trigger "{}"
+  ros2 service call /nav_left45_3m std_srvs/srv/Trigger "{}"
+  ```

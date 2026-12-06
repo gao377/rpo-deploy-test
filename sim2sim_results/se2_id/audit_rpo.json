@@ -1,0 +1,82 @@
+{
+  "schema": "audit_rpo_v1",
+  "n_checks": 12,
+  "n_blocking": 11,
+  "n_ok": 11,
+  "n_warn": 1,
+  "blocking_pass": true,
+  "checks": [
+    {
+      "check": "sources_complete",
+      "ok": true,
+      "status": "pass",
+      "detail": "E1_adaptive, E2, E2b, E3, E4_yaw, E5_gating, E6"
+    },
+    {
+      "check": "e1_forward_linearity",
+      "ok": true,
+      "status": "pass",
+      "detail": "R2_plus=0.99789, K_plus=1.0337"
+    },
+    {
+      "check": "e1_forward_gate_width",
+      "ok": true,
+      "status": "pass",
+      "detail": "u_off+=0.1762, u_on+=0.1768"
+    },
+    {
+      "check": "e1_backward_gate_width",
+      "ok": true,
+      "status": "pass",
+      "detail": "u_off-=0.1194, u_on-=0.1200"
+    },
+    {
+      "check": "stand_stationary",
+      "ok": true,
+      "status": "pass",
+      "detail": "v0=-0.68 mm/s"
+    },
+    {
+      "check": "lookup_tables_monotone",
+      "ok": true,
+      "status": "pass",
+      "detail": "u_plus/v_plus, u_minus/v_minus, w_inplace/r_inplace, stop_v/stop_d strictly increasing"
+    },
+    {
+      "check": "e2_e2b_tau_consistency",
+      "ok": false,
+      "status": "warn",
+      "detail": "tau_ls=0.270s vs tau_prbs=0.460s (diff=70.4%)"
+    },
+    {
+      "check": "e2_phase_dispersion",
+      "ok": true,
+      "status": "pass",
+      "detail": "disp_pct=1.60%"
+    },
+    {
+      "check": "e3_lateral_r2",
+      "ok": true,
+      "status": "pass",
+      "detail": "min_r2=0.9979, K_vy=0.8343"
+    },
+    {
+      "check": "e4_yaw_dynamics",
+      "ok": true,
+      "status": "pass",
+      "detail": "K_omega=1.0392, tau_psi=0.030s, R2=0.9992"
+    },
+    {
+      "check": "e5_sub_gate_inactive",
+      "ok": true,
+      "status": "pass",
+      "detail": "sub_gate_inactive=True"
+    },
+    {
+      "check": "e6_stop_table_origin",
+      "ok": true,
+      "status": "pass",
+      "detail": "stop_v[0]=0.0, stop_d[0]=0.015"
+    }
+  ]
+}

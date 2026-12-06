@@ -38,6 +38,32 @@
 
 > [720p 闭环导航回放视频 (MP4)](sim2sim_results/legged_nav_sim2sim.mp4) · [量化报告 (JSON)](sim2sim_results/legged_nav_report.json) · [导航验证脚本](training/supermimic/scripts/sim2sim_legged_nav_verify.py)
 
+### RPO 速度伺服 SE(2) 运动学辨识（E1–E6）与手柄 3m 快捷指令闭环验证
+
+参照工作区 `se2-kinematics-identification-v2` (v2.4) 全流程对官方 [policy.onnx](deploy/roboparty_deploy/src/inference/robots/rpo/models/policy.onnx) 执行 250 Hz 并行运动学辨识（[identify_rpo_se2.py](training/se2_identification/identify_rpo_se2.py)，11/11 阻塞项审计全过），导出 [rpo_se2_model.json](deploy/roboparty_deploy/src/legged_nav/config/rpo_se2_model.json) 直接驱动局部规划器逆伺服与滑停锁存：
+
+| 辨识通道 | 核心参数实测值 (`rpo_se2_model.json`) | 规划器配套用法 |
+| :--- | :--- | :--- |
+| **前向/后退死区 & 增益 (E1/E1L)** | 前向开门 `0.1768 m/s` (`K+ = 1.0337`, `R²+ = 0.9979`)；后退开门 `0.1200 m/s` (`K- = 1.3972`) | `inverse_vx()` 查前向表并强制跨过 `u_on_plus + 0.008`，避免低速卡死门控 |
+| **纵向动态与相位离散 (E2/E2b)** | `tau_v = 0.270 s`, `ls_delay = 0.150 s`, 相位离散 `disp_pct = 1.60%` (`< 3%`), `gait_hz = 1.124 Hz` | ZOH 精确离散状态更新 (`exp(-dt/tau_v)`) 与起动/加速规划 |
+| **侧向增益与漂移 (E3)** | 行走 `K_vy = 0.8343` (`K_vy+ = 0.8190`), `b_vy = -0.00295 ± 0.00034 m/s`；原地侧移门控 `0.1537 m/s` | 按 `|b_vy| > 1.5*std` 自动蟹行漂移补偿 |
+| **偏航增益、时间常数与原地死区 (E4)** | 行走 `K_omega = 1.0392`, `tau_psi = 0.030 s`, `drift = -0.0064 rad/s`；**纯原地转向开门 `0.2588 rad/s`** | `inverse_wz(walking=False)` 原地转向跨越 `w_on_inplace`，杜绝原地大角度卡死 |
+| **末端滑停表 (E6)** | `v=[0.157, 0.218, 0.322, 0.401, 0.519]` -> `d_stop=[9.95, 11.24, 13.40, 18.23, 22.79] cm` | 动态预测 `d_stop(v)` 提前切断线速度，依靠真实惯性滑停落点 |
+
+#### 手柄预设指令 250 Hz 全盲闭环实测（仅输入 `/odom` EKF 与模拟 `/joy` 按键包）
+
+| 触发方式 (`/joy` 物理按键或 CLI) | 目标定义 | 真值行程 / 方位 | 真值终点误差 | 锁存瞬间航向误差 | 横向追踪 RMSE | 盲估 EKF 漂移率 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`D-Pad Up (axes[7]>0.5)` / `Start (buttons[7])`** | **向前 3.0 m** (`forward_3m`) | `3.1186 m` / `0.12°` | **`0.1188 m`** | **`1.58°`** | **`0.0298 m`** | `4.56%` (`ekf_goal=0.028m`) |
+| **`D-Pad Left (axes[6]>0.5)` / `Back (buttons[6])`** | **左前 45° 直线 3.0 m** (`left45_3m`) | `3.0962 m` / `46.34°` | **`0.1198 m`** | **`2.03°`** | **`0.0206 m`** | `1.82%` (`ekf_goal=0.071m`) |
+| **`D-Pad Down (axes[7]<-0.5)` / 轻推右摇杆 / `A/B/X/Y`** | **取消导航 / 人工紧急接管** | 立即归零 `/cmd_vel` | — | — | — | — |
+
+| RPO SE(2) E1–E6 运动学辨识总览 (`fig_rpo_se2_id.png`) | 手柄 3m 双预设闭环 Sim2Sim 轨迹 (`rpo_joy_3m_presets_sim2sim.png`) |
+| :---: | :---: |
+| ![rpo_se2_id](sim2sim_results/se2_id/fig_rpo_se2_id.png) | ![rpo_joy_3m_presets](sim2sim_results/rpo_joy_3m_presets_sim2sim.png) |
+
+> [手柄 3m 双预设闭环视频 (MP4)](sim2sim_results/rpo_joy_3m_presets_sim2sim.mp4) · [预设实测报告 (JSON)](sim2sim_results/rpo_joy_3m_presets_report.json) · [辨识汇总 (JSON)](sim2sim_results/se2_id/fit_se2.json) · [辨识脚本](training/se2_identification/identify_rpo_se2.py)
+
 ---
 
 ## 二、仓库目录结构
