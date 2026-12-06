@@ -1,0 +1,24 @@
+{
+  "source": "motions/rpo_bm/yundong1.npz",
+  "source_sha256": "4f72bc77c25dae3b8c600306bdedefe67feda33f5ed0d73a6a5a96b73979896a",
+  "train_npz": "training/supermimic/data/yundong1_rdk.npz",
+  "rdk_deploy_npz": "deploy/rdk_x5_deploy_bundle/motions/yundong1_rdk.npz",
+  "fps": 50,
+  "frames": 481,
+  "seconds": 9.6,
+  "displacement_m": [
+    0.02119599218688411,
+    0.07170280879330417,
+    0.747
+  ],
+  "left_ankle_closed_chain": {
+    "min_discriminant": 3825921.7233633082,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.3395180106163023
+  },
+  "right_ankle_closed_chain": {
+    "min_discriminant": 3969884.888725479,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.31219100952148415
+  }
+}

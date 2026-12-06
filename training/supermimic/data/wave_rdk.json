@@ -1,0 +1,24 @@
+{
+  "source": "motions/rpo_deploy_motions/wave.npz",
+  "source_sha256": "dd910744c59bc31727a197425d5d4a3c7ba9cb6551b72420355e1dc6e530e0c7",
+  "train_npz": "training/supermimic/data/wave_rdk.npz",
+  "rdk_deploy_npz": "deploy/rdk_x5_deploy_bundle/motions/wave_rdk.npz",
+  "fps": 50,
+  "frames": 946,
+  "seconds": 18.9,
+  "displacement_m": [
+    -0.003570922904976966,
+    -0.010999701931511303,
+    0.747
+  ],
+  "left_ankle_closed_chain": {
+    "min_discriminant": 4392665.658435881,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.2193140089511879
+  },
+  "right_ankle_closed_chain": {
+    "min_discriminant": 4465475.164642016,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.20000000000000023
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "motions/rpo_amp/B14_-__Walk_turn_right_45_t2_stageii.pkl",
+  "source_sha256": "218922b827abaf7a115b8859e755ead8648e6a4e85b519596b7e8dc7731e8f64",
+  "train_npz": "training/supermimic/data/walk_turn_rdk.npz",
+  "rdk_deploy_npz": "deploy/rdk_x5_deploy_bundle/motions/walk_turn_rdk.npz",
+  "fps": 50,
+  "frames": 387,
+  "seconds": 7.72,
+  "displacement_m": [
+    6.1647420311807695,
+    -2.602337411821395,
+    0.747
+  ],
+  "left_ankle_closed_chain": {
+    "min_discriminant": 2873242.8947463306,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.49960462961901125
+  },
+  "right_ankle_closed_chain": {
+    "min_discriminant": 3196526.8094808124,
+    "negative_discriminant_frames": 0,
+    "max_motor_theta_rad": 0.4476091487486964
+  }
+}
