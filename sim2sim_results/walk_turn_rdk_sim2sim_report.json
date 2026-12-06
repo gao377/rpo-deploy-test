@@ -1,0 +1,59 @@
+{
+  "motion": "walk_turn_rdk",
+  "from_reference_start": {
+    "onnx_model": "rdk_x5_deploy_bundle/models/policy_walk_turn_rdk.onnx",
+    "rdk_motion_npz": "rdk_x5_deploy_bundle/motions/walk_turn_rdk.npz",
+    "start_from_default_stand": false,
+    "completed_steps": 412,
+    "target_steps": 412,
+    "survived_full_clip_and_hold": true,
+    "fall_step": -1,
+    "joint_pos_rmse_rad": 0.1041696597563419,
+    "min_root_height_m": 0.6630086861188436,
+    "max_gravity_b_z": -0.987829864025116,
+    "displacement_xy_m": [
+      5.987401306660009,
+      -0.9805645580129867
+    ],
+    "mean_ort_cpu_latency_us": 67.37726914596934,
+    "p99_ort_cpu_latency_us": 81.49344474077223,
+    "left_ankle_closed_chain": {
+      "min_discriminant": 2458658.290631106,
+      "negative_discriminant_frames": 0,
+      "max_motor_theta_rad": 0.5698942472457561
+    },
+    "right_ankle_closed_chain": {
+      "min_discriminant": 1443808.6661147103,
+      "negative_discriminant_frames": 0,
+      "max_motor_theta_rad": 0.849525226510236
+    }
+  },
+  "from_real_robot_default_stand_LB_switch": {
+    "onnx_model": "rdk_x5_deploy_bundle/models/policy_walk_turn_rdk.onnx",
+    "rdk_motion_npz": "rdk_x5_deploy_bundle/motions/walk_turn_rdk.npz",
+    "start_from_default_stand": true,
+    "completed_steps": 412,
+    "target_steps": 412,
+    "survived_full_clip_and_hold": true,
+    "fall_step": -1,
+    "joint_pos_rmse_rad": 0.10416965932437436,
+    "min_root_height_m": 0.663008688161217,
+    "max_gravity_b_z": -0.987829864025116,
+    "displacement_xy_m": [
+      5.987401350532755,
+      -0.9805646088453589
+    ],
+    "mean_ort_cpu_latency_us": 68.29295053092528,
+    "p99_ort_cpu_latency_us": 91.36348729953167,
+    "left_ankle_closed_chain": {
+      "min_discriminant": 2458657.364173604,
+      "negative_discriminant_frames": 0,
+      "max_motor_theta_rad": 0.5698943934153341
+    },
+    "right_ankle_closed_chain": {
+      "min_discriminant": 1443808.3385580704,
+      "negative_discriminant_frames": 0,
+      "max_motor_theta_rad": 0.8495252656943285
+    }
+  }
+}
