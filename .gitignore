@@ -1,0 +1,20 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+wandb/
+
+# ROS 2 colcon workspace build artifacts
+deploy/roboparty_deploy/build/
+deploy/roboparty_deploy/install/
+deploy/roboparty_deploy/log/
+
+# Local training outputs / temp runs
+training/mjlab_research/
+training/supermimic/logs/
+training/supermimic/outputs/
+*.tmp
+.DS_Store
