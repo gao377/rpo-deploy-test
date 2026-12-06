@@ -1,0 +1,15 @@
+[submodule "inference"]
+	path = src/inference
+	url = https://github.com/Roboparty/roboparty_inference.git
+[submodule "motors"]
+	path = src/motors
+	url = https://github.com/Roboparty/roboparty_motors.git
+[submodule "imu"]
+	path = src/imu
+	url = https://github.com/Roboparty/roboparty_imu.git
+[submodule "create_ap"]
+	path = tools/create_ap
+	url = https://github.com/Roboparty/create_ap.git
+[submodule "camera"]
+	path = src/camera
+	url = https://github.com/Roboparty/roboparty_camera
